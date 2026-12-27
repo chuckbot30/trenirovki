@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Тренировки">
+<title>Тренировки · масса 3×/нед</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#0b0e12;color:#eef2f5;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom));min-height:100vh}
+header{position:sticky;top:0;z-index:20;background:rgba(11,14,18,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #1d242d;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.title{font-weight:800;font-size:15px;line-height:1.2}
+.title small{display:block;font-weight:500;font-size:11.5px;color:#8b97a5;margin-top:2px}
+#todaybadge{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:#1a222c;color:#c6f432;white-space:nowrap}
+#todaybadge.rest{color:#8b97a5}
+main{padding:10px 12px 20px;max-width:620px;margin:0 auto}
+.kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#c6f432}
+.day-head h2{margin:3px 0 2px;font-size:21px;line-height:1.2}
+.sub{color:#8b97a5;font-size:14px}
+.prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:#8b97a5;font-weight:600}
+.progbar{flex:1;height:6px;border-radius:99px;background:#1c232c;overflow:hidden}
+.progbar i{display:block;height:100%;width:0;background:#c6f432;border-radius:99px;transition:width .2s}
+.ex{background:#151a21;border:1px solid #222a34;border-radius:16px;padding:13px 13px 11px;margin:10px 0}
+.ex.done{border-color:#3c4a22}
+.ex-top{display:flex;gap:10px;align-items:flex-start}
+.ex-num{flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:#1e2732;color:#c6f432;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.ex-name{font-weight:700;font-size:16.5px;line-height:1.25}
+.ex-mus{font-size:12.5px;color:#8b97a5;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:9px;font-size:12.5px;font-weight:700;background:#1e2732;color:#cfd8e3;border:0;font-family:inherit;line-height:1.2}
+.chip.main{background:#c6f432;color:#0b0e12}
+.chip.rest{background:#1e2732;color:#c6f432;cursor:pointer}
+.cue{margin:0 0 10px;font-size:14px;color:#c9d3de}
+.log{display:flex;align-items:center;gap:8px}
+.sets{display:flex;gap:8px;flex:1}
+.setbtn{flex:0 0 46px;width:46px;height:46px;border-radius:13px;border:1.5px solid #2c3743;background:#10151b;color:#8b97a5;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer;transition:transform .06s}
+.setbtn:active{transform:scale(.94)}
+.setbtn.on{background:#c6f432;border-color:#c6f432;color:#0b0e12}
+.wbox{display:flex;align-items:center;gap:5px;font-size:12px;color:#8b97a5;font-weight:600}
+.winput{width:66px;height:46px;border-radius:13px;border:1.5px solid #2c3743;background:#10151b;color:#eef2f5;text-align:center;font-weight:700;font-size:16px;font-family:inherit;padding:0 4px}
+.winput::placeholder{color:#556270;font-weight:600}
+.winput:focus{outline:none;border-color:#c6f432}
+details.alt{margin-top:9px;border-top:1px dashed #26303b;padding-top:8px}
+details.alt summary,details.g summary{list-style:none;cursor:pointer}
+details.alt summary::-webkit-details-marker,details.g summary::-webkit-details-marker{display:none}
+details.alt summary{display:flex;justify-content:space-between;align-items:center;color:#8b97a5;font-size:13.5px;font-weight:600}
+details.alt summary::after{content:'+';color:#c6f432;font-weight:800;font-size:18px;line-height:1}
+details.alt[open] summary::after{content:'–'}
+details.alt p{margin:8px 0 0;font-size:13.5px;color:#c9d3de}
+details.g{background:#151a21;border:1px solid #222a34;border-radius:16px;margin:10px 0;overflow:hidden}
+details.g summary{display:flex;justify-content:space-between;align-items:center;padding:14px 14px;font-weight:700;font-size:15.5px}
+details.g summary small{font-weight:600;color:#8b97a5;font-size:12px;margin-left:auto;margin-right:10px}
+details.g summary::after{content:'+';color:#c6f432;font-weight:800;font-size:20px;line-height:1}
+details.g[open] summary::after{content:'–'}
+.gbody{padding:0 14px 14px;font-size:14px;color:#c9d3de}
+.gbody p{margin:0 0 8px}
+.bul{margin:6px 0 0;padding-left:18px}
+.bul li{margin:5px 0}
+.bul.warn li::marker{color:#ff6b6b}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #222a34;font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv span{color:#8b97a5}
+.kv b{text-align:right;font-weight:700;color:#eef2f5}
+.tl{border-left:3px solid #2c3743;padding:2px 0 2px 11px;margin:11px 0}
+.tl.hot{border-left-color:#c6f432}
+.tl.red{border-left-color:#ff6b6b}
+.tlh{font-weight:800;font-size:14px;color:#eef2f5}
+.tlh span{color:#c6f432}
+.tlb{font-size:13.5px;color:#b6c1cd;margin-top:2px}
+.warmlist{margin:4px 0 0;padding-left:19px;font-size:13.5px;color:#c9d3de}
+.warmlist li{margin:6px 0}
+.reset{display:block;width:100%;margin:14px 0 4px;padding:13px;border-radius:14px;border:1px solid #2c3743;background:transparent;color:#8b97a5;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:rgba(13,17,22,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #222a34;padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;color:#7c8896;font-family:inherit;padding:6px 0 4px;border-radius:12px;cursor:pointer}
+nav button .big{font-size:19px;font-weight:800;line-height:1.1}
+nav button .sm{font-size:11px;font-weight:600}
+nav button.on{color:#c6f432;background:#161d15}
+#restbar{position:fixed;left:10px;right:10px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:35;display:none;align-items:center;gap:10px;background:#c6f432;color:#0b0e12;border-radius:16px;padding:9px 10px 9px 14px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+#restbar.show{display:flex}
+#restbar.over{background:#eef2f5}
+#restbar .rlabel{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;flex:1;line-height:1.15}
+#restbar .rtime{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;min-width:58px;text-align:center}
+#restbar button{border:0;border-radius:11px;padding:11px 12px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;background:rgba(11,14,18,.14);color:#0b0e12}
+#restbar button.rst{background:#0b0e12;color:#c6f432}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">Масса · 3×/нед<small>Пн A · Ср B · Пт C · 60 мин · Fitworks</small></div>
+  <div id="todaybadge"></div>
+</header>
+<main>
+  <div id="dayview"></div>
+
+  <div id="guide" hidden>
+    <div class="day-head">
+      <div class="kicker">Шпаргалка</div>
+      <h2>Гид по программе</h2>
+      <div class="sub">Сплит · прогрессия · ночные смены · питание · безопасность</div>
+    </div>
+
+    <details class="g" open>
+      <summary>Сплит и расписание</summary>
+      <div class="gbody">
+        <p><b>Full Body A/B/C, 3 раза в неделю:</b> Пн — A, Ср — B, Пт — C (или Вт/Чт/Сб утром).</p>
+        <ul class="bul">
+          <li>Каждая группа получает 3 стимула в неделю; спина и ноги — приоритет (~15 подходов/нед) и идут первыми в сессии.</li>
+          <li>Грудь ~11 подходов/нед, дельты ~6, руки ~5–6. Жим лёжа есть в каждом цикле, но без перекоса.</li>
+          <li>Пропустил день — сдвигаешь цикл. Не делаешь две сессии подряд. Если за неделю только 2 сессии — делаешь A и C.</li>
+          <li>После смены 7:30–17:30: сумка с собой, в зале через 30–40 минут. За 1,5–2 часа до зала — лёгкий перекус (банан, йогурт, творог), ужин дома после.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="g">
+      <summary>RIR, RPE и отдых</summary>
+      <div class="gbody">
+        <div class="kv"><span>RIR 3 ≈ RPE 7</span><b>мог бы сделать ещё 3 повтора</b></div>
+        <div class="kv"><span>RIR 2 ≈ RPE 8</span><b>ещё 2 повтора в запасе</b></div>
+        <div class="kv"><span>RIR 1 ≈ RPE 9</span><b>ещё 1 повтор</b></div>
+        <div class="kv"><span>RIR 0</span><b>отказ — только в тренажёрах и изоляции</b></div>
+        <p style="margin-top:8px">Кружки 1–2–3 на карточке — подходы: нажал после выполнения, запустился таймер отдыха. Поле «вес» сохраняется на телефоне. Кнопка ⏱ запускает отдых вручную.</p>
+      </div>
+    </details>
+
+    <details class="g">
+      <summary>Прогрессия 8–12 недель</summary>
+      <div class="gbody">
+        <p><b>Двойная прогрессия:</b> сначала растут повторения в диапазоне, потом вес.</p>
+        <div class="tl hot"><div class="tlh">Недели 1–2 · вводные · <span>RIR 3</span></div><div class="tlb">Старт с нижней границы повторений. Жим 40 кг, спина 40 кг, бицепс 15 кг. Никаких рекордов.</div></div>
+        <div class="tl hot"><div class="tlh">Недели 3–6 · накопление · <span>RIR 3 → 2</span></div><div class="tlb">+1 повтор за тренировку, пока RIR ≥ 2. Все подходы на верхнем диапазоне два занятия подряд → прибавить вес: верх +2,5 кг (гантели +1–2 кг), низ +5 кг (или следующая закладка тренажёра) — и снова с нижней границы.</div></div>
+        <div class="tl"><div class="tlh">Неделя 7 · разгрузка · <span>RIR 4–5</span></div><div class="tlb">2 подхода вместо 3, вес −10–15%, сессии по 40 минут.</div></div>
+        <div class="tl hot"><div class="tlh">Недели 8–11 · интенсификация · <span>RIR 2 / 1</span></div><div class="tlb">RIR 2 на базовых, 1 на последнем подходе изоляции. Вернуться к весам 6-й недели и превысить. Отказ — только в тренажёрах/изоляции.</div></div>
+        <div class="tl"><div class="tlh">Неделя 12 · разгрузка и сверка · <span>RIR 3–4</span></div><div class="tlb">2 подхода, верх диапазона; сравнить с неделей 1 (вес × повторы, замеры, фото). Дальше новый блок с базой +5%.</div></div>
+        <p><b>Пример жима лёжа:</b> 40×8,8,7 → 40×9,8,8 → 40×10,9,8 → 40×10,10,9 → 40×10,10,10 → 42,5×8,8,7.</p>
+        <p><b>Внеплановый deload</b> — если 2 из 4 признаков: веса не растут 2 недели; утренний пульс +5–7 ударов; ноющая боль в суставах/связках; нет мотивации или сон &lt;6 ч четыре ночи подряд. 3–4 облегчённые сессии — и обратно к плану.</p>
+      </div>
+    </details>
+
+    <details class="g">
+      <summary>Ночные смены</summary>
+      <div class="gbody">
+        <p>Сейчас график 5/2 без ночей. Алгоритм — на случай возврата к сменному циклу.</p>
+        <div class="tl hot"><div class="tlh">Спал ≥ 7 ч, ночь впереди</div><div class="tlb">Тренировка до смены, после основного сна; план обычный, RIR не ниже 2; закончить минимум за 2 часа до выхода.</div></div>
+        <div class="tl"><div class="tlh">Спал 5–6 ч</div><div class="tlb">Сессию не отменяешь: −1 подход в каждом базовом (объём −30%), вес −10%, RIR 3–4, последнее упражнение пропускаешь, 40–45 минут.</div></div>
+        <div class="tl red"><div class="tlh">Спал &lt; 5 ч или только с ночной</div><div class="tlb">Плановую не делаешь. Вариант 1 (лучше): перенос на +24 часа. Вариант 2: восстановительная сессия 20–25 минут — 5 мин велотренажёра, верхний блок 2×12 (RIR 5), жим ногами 2×12 (RIR 5), планка 2×30 с. Без свободных весов, без отказа.</div></div>
+        <div class="tl red"><div class="tlh">2+ ночи подряд &lt; 5 ч или 3+ ночные подряд</div><div class="tlb">Разгрузочная неделя: 2 тренировки × 2 подхода, RIR 4–5, вес −15%.</div></div>
+        <div class="tl red"><div class="tlh">Первые 48 часов после серии ночей</div><div class="tlb">Вес −10%, объём −20%, RIR 3; через 2 сессии — обычный план.</div></div>
+        <div class="tl"><div class="tlh">Кофеин</div><div class="tlb">≤ 200 мг (примерно 2 чашки кофе), не позже чем за 6 часов до основного сна. После ночной — сначала сон 4–5 часов, потом кофеин.</div></div>
+        <div class="tl red"><div class="tlh">Тяжёлые присед и румынская тяга</div><div class="tlb">Не раньше чем через 6–8 часов после ночной смены — зона максимального риска для поясницы.</div></div>
+      </div>
+    </details>
+
+    <details class="g">
+      <summary>Питание</summary>
+      <div class="gbody">
+        <p><b>Цель — рекомпозиция с уклоном в мышцы.</b> 182 см, 77 кг, ИМТ 23,2: это не ожирение, а скорее нехватка мышечной массы. Поэтому не жёсткая сушка, а небольшой профицит с высоким белком.</p>
+        <div class="kv"><span>Калории</span><b>2700–2800 ккал/день</b></div>
+        <div class="kv"><span>Белок</span><b>150–160 г/день</b></div>
+        <div class="kv"><span>Жиры</span><b>70–80 г/день</b></div>
+        <div class="kv"><span>Углеводы</span><b>300–330 г/день</b></div>
+        <div class="kv"><span>Вода</span><b>2,5–3 л + 500–700 мл на тренировку</b></div>
+        <p style="margin-top:10px">Поддержание ≈ 2600–2700 ккал. Ориентир по весу: +0,2–0,3 кг/неделю, за 12 недель +2–3 кг, талия ±1 см.</p>
+        <p><b>Под домашнюю готовку:</b> белок в каждый приём 3–4 раза в день по 30–40 г: 150–200 г курицы/рыбы/мяса, 200 г творога (≈30 г белка), 2–3 яйца, кефир/греческий йогурт.</p>
+        <p><b>По желанию:</b> креатин моногидрат 3–5 г/день (безопасен, научно обоснован); витамин D зимой в Астане — обсудить с врачом (1000–2000 МЕ/день).</p>
+        <p><b>Коррекция:</b> взвешивание утром после туалета 3–4 раза в неделю, смотреть на среднюю за неделю. Нет роста 3 недели → +200 ккал. Прибавка &gt; 0,5 кг/неделю или талия +2 см за месяц → −200 ккал.</p>
+      </div>
+    </details>
+
+    <details class="g">
+      <summary>Сон и метрики прогресса</summary>
+      <div class="gbody">
+        <ul class="bul">
+          <li>Сон 7–9 часов, в одно и то же время.</li>
+          <li>После ночной: основной сон 4–5 часов утром в тёмной комнате с берушами, затем 60–90 минут днём перед сменой.</li>
+          <li>Кофеин — не позже чем за 6 часов до сна; тяжёлая еда — не позже чем за 2 часа.</li>
+          <li>Вечернюю тренировку заканчивать минимум за 3 часа до сна (зал 18:30–19:30, сон 22:30–23:00).</li>
+        </ul>
+        <div class="kv"><span>Дневник тренировок (вес × повторы × RIR)</span><b>каждая сессия</b></div>
+        <div class="kv"><span>Вес тела (утренняя средняя за неделю)</span><b>3–4 р/нед</b></div>
+        <div class="kv"><span>Талия на уровне пупка</span><b>1 р/нед</b></div>
+        <div class="kv"><span>Грудь, бёдра, плечи</span><b>1 р/4 нед</b></div>
+        <div class="kv"><span>Фото в одном свете и позе</span><b>1 р/4 нед</b></div>
+        <div class="kv"><span>Сон в часах и самочувствие 1–10</span><b>ежедневно</b></div>
+        <p style="margin-top:8px">Главный критерий прогресса — рабочие веса и замеры, а не только весы.</p>
+      </div>
+    </details>
+
+    <details class="g">
+      <summary>Безопасность</summary>
+      <div class="gbody">
+        <p><b>Допущение:</b> травм и ограничений нет. Если есть боли в спине, коленях или плечах — заменить упражнение и сказать врачу.</p>
+        <ul class="bul warn">
+          <li>В приседе, жиме лёжа и тягах — никогда до отказа: RIR ≥ 1–2. Жим и присед — со страховкой (ограничители) или партнёром; без партнёра — гантели или тренажёр.</li>
+          <li><b>Остановить упражнение:</b> острая боль в суставе или спине; боль отдаёт в ногу или руку; онемение или покалывание; головокружение или потемнение в глазах; боль в груди или нехватка дыхания; техника ломается (спина круглится, колени заваливаются, таз отрывается).</li>
+          <li><b>Обратиться к врачу:</b> боль держится больше 48–72 часов; отёк или щелчки с болью в суставе; боль в покое или ночью; травма с хрустом; пульс в покое устойчиво выше обычного; температура или ОРВИ — тренировку пропустить.</li>
+          <li>Не тренироваться при температуре, обострении хронического заболевания, сильной слабости.</li>
+          <li>Не прибавлять вес быстрее 5–10% в неделю; без разовых попыток на 1–2 повтора первые 8 недель.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</main>
+
+<nav>
+  <button data-tab="a"><span class="big">A</span><span class="sm">Пн</span></button>
+  <button data-tab="b"><span class="big">B</span><span class="sm">Ср</span></button>
+  <button data-tab="c"><span class="big">C</span><span class="sm">Пт</span></button>
+  <button data-tab="guide"><span class="big">☰</span><span class="sm">Гид</span></button>
+</nav>
+
+<div id="restbar" role="status">
+  <div class="rlabel" id="rlabel">Отдых</div>
+  <div class="rtime" id="rtime">0:00</div>
+  <button data-act="rest-add">+15 с</button>
+  <button data-act="rest-stop" class="rst">Готово</button>
+</div>
+
+<script>
+const DAYS = {
+  a: {
+    id:'a', tab:'A', when:'Понедельник', title:'День A', focus:'спина + ноги + жим', time:'≈ 55 мин',
+    ex: [
+      {id:'a1', name:'Приседания со штангой на спине', mus:'Квадрицепс · ягодицы · кор', pr:'3 × 6–10', rir:'3 → 2', rest:120,
+       cue:'Стопы на ширине плеч, колени по носкам, спина нейтральная, взгляд вперёд; глубина до комфортной параллели.',
+       alt:'Жим ногами 3×10–12; гоблет-присед с гантелью 3×10–12'},
+      {id:'a2', name:'Жим штанги лёжа', mus:'Грудь · передние дельты · трицепс', pr:'3 × 6–10', rir:'3 → 2', rest:120,
+       cue:'Лопатки сведены и прижаты, стопы в пол, гриф к нижней части груди, локти ~45° к корпусу.',
+       alt:'Жим гантелей лёжа 3×8–12; жим в тренажёре'},
+      {id:'a3', name:'Тяга гантели в наклоне одной рукой', mus:'Широчайшие · ромбовидные · бицепс', pr:'3 × 8–12', rir:'2–3', rest:90,
+       cue:'Опора на скамью, тянуть локтём к тазу, корпусом не раскачиваться.',
+       alt:'Тяга горизонтального блока 3×10–12'},
+      {id:'a4', name:'Вертикальная тяга (верхний блок)', mus:'Широчайшие · большая круглая', pr:'3 × 8–12', rir:'2–3', rest:90,
+       cue:'Сначала опустить лопатки, потом тянуть; локти к бокам, не за голову.',
+       alt:'Подтягивания в гравитроне / с резинкой'},
+      {id:'a5', name:'Румынская тяга с гантелями (или штангой)', mus:'Бицепс бедра · ягодицы · разгибатели спины', pr:'3 × 8–12', rir:'3', rest:90,
+       cue:'Таз назад, колени чуть согнуты, спина ровная, гантели скользят по ногам до середины голени.',
+       alt:'Сгибание ног лёжа 3×10–15'},
+      {id:'a6', name:'Планка', mus:'Кор', pr:'2 × 30–45 с', rir:'—', rest:60, check:2,
+       cue:'Таз не проваливать, живот подтянут, дышать ровно.',
+       alt:'Боковая планка 2×20–30 с/сторону; «мёртвый жук» 2×10'}
+    ]
+  },
+  b: {
+    id:'b', tab:'B', when:'Среда', title:'День B', focus:'верх + односторонние ноги', time:'≈ 55 мин',
+    ex: [
+      {id:'b1', name:'Вертикальная тяга (верхний блок)', mus:'Широчайшие · большая круглая', pr:'3 × 8–12', rir:'2–3', rest:90,
+       cue:'Плечи вниз, тянуть локтями, корпус не заваливать назад.',
+       alt:'Подтягивания в гравитроне'},
+      {id:'b2', name:'Жим гантелей лёжа на наклонной скамье 30°', mus:'Верх груди · передние дельты · трицепс', pr:'3 × 8–12', rir:'3 → 2', rest:90,
+       cue:'Лопатки сведены, локти не разводить за линию плеч, опускать до уровня груди.',
+       alt:'Жим в тренажёре «Хаммер»; брусья в гравитроне'},
+      {id:'b3', name:'Болгарский сплит-присед с гантелями', mus:'Квадрицепс · ягодицы · баланс', pr:'3 × 8–10 на ногу', rir:'3', rest:90,
+       cue:'Задняя стопа на скамье, корпус чуть вперёд, колено по носку, бедро в нижней точке параллельно полу.',
+       alt:'Выпад на месте 3×10–12; жим одной ногой в тренажёре'},
+      {id:'b4', name:'Тяга штанги в наклоне (или двух гантелей)', mus:'Середина спины · широчайшие', pr:'3 × 8–12', rir:'2–3', rest:90,
+       cue:'Наклон 30–45°, спина ровная, тянуть к поясу, лопатки сводить.',
+       alt:'Тяга сидя в блочном тренажёре'},
+      {id:'b5', name:'Жим гантелей сидя', mus:'Дельты · трицепс', pr:'3 × 8–12', rir:'3', rest:75,
+       cue:'Спина прижата к спинке, без прогиба в пояснице, гантели на уровне ушей.',
+       alt:'Жим в тренажёре; махи гантелями в стороны'},
+      {id:'b6', name:'Face pull (тяга к лицу на блоке)', mus:'Задние дельты · вращательная манжета · осанка', pr:'2–3 × 12–15', rir:'2–3', rest:60, check:3,
+       cue:'Тянуть к лицу, локти выше кистей, лопатки сводить.',
+       alt:'Разведения гантелей в наклоне 2–3×12–15'}
+    ]
+  },
+  c: {
+    id:'c', tab:'C', when:'Пятница', title:'День C', focus:'грудь + спина + ноги + руки', time:'≈ 55 мин',
+    ex: [
+      {id:'c1', name:'Жим ногами в тренажёре', mus:'Квадрицепс · ягодицы', pr:'3 × 10–12', rir:'3', rest:120,
+       cue:'Таз не отрывать от спинки, колени по носкам, не выпрямлять в замок.',
+       alt:'Гоблет-присед; гакк-приседания'},
+      {id:'c2', name:'Жим лёжа (штанга или гантели)', mus:'Грудь · трицепс', pr:'3 × 8–12', rir:'2–3', rest:120,
+       cue:'Как в день A; опускание 2–3 секунды под контролем.',
+       alt:'Жим в тренажёре; отжимания с ног на возвышении'},
+      {id:'c3', name:'Тяга горизонтального блока сидя', mus:'Широчайшие · ромбовидные', pr:'3 × 10–12', rir:'2–3', rest:90,
+       cue:'Корпус стабилен, тянуть к низу груди, лопатки сводить.',
+       alt:'Тяга гантели в наклоне'},
+      {id:'c4', name:'Сгибание ног лёжа в тренажёре', mus:'Бицепс бедра', pr:'3 × 10–15', rir:'2', rest:60,
+       cue:'Плавно, без рывка, полная амплитуда, таз не поднимать.',
+       alt:'Румынская тяга с гантелями 3×8–12'},
+      {id:'c5', name:'Разведения гантелей лёжа / «бабочка»', mus:'Грудь (изоляция)', pr:'2–3 × 12–15', rir:'2–3', rest:60, check:3,
+       cue:'Небольшой сгиб локтей, сводить за счёт груди, не бросать вес.',
+       alt:'Пек-дек; кроссовер'},
+      {id:'c6', name:'Бицепс + трицепс (суперсет)', mus:'Руки', pr:'2–3 × (10–15 + 10–15)', rir:'1–2', rest:60, check:3,
+       cue:'Подъём гантелей/штанги на бицепс без раскачки; разгибания на блоке с фиксацией локтей.',
+       alt:'Бицепс в блоке; французский жим'}
+    ]
+  }
+};
+
+let state = loadState();
+let tab = 'a';
+
+function loadState(){ try { return JSON.parse(localStorage.getItem('tp_v1') || '{}') || {}; } catch(e){ return {}; } }
+function saveState(){ try { localStorage.setItem('tp_v1', JSON.stringify(state)); } catch(e){} }
+function getSt(key){
+  if(!state[key]) state[key] = {w:'', done:[]};
+  if(!state[key].done) state[key].done = [];
+  return state[key];
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function findEx(key){ const p = key.split(':'); const d = DAYS[p[0]]; return d ? d.ex.find(x => x.id === p[1]) : null; }
+
+function warmCard(){
+  return '<details class="g">' +
+    '<summary>Разминка <small>7–10 мин</small></summary>' +
+    '<div class="gbody"><ol class="warmlist">' +
+    '<li><b>2–3 мин</b> лёгкого кардио (велотренажёр/эллипс) до лёгкой испарины, пульс ~110–120.</li>' +
+    '<li><b>4 мин</b> динамики по 8–10 повторов: «кошка-корова», круги тазом, выпады с поворотом корпуса, махи ногами вперёд-назад, вращения плечами и руками, band pull-apart, скольжение руками по стене.</li>' +
+    '<li><b>Подводящие:</b> 1-е упражнение — пустой гриф / 40% × 8, 60% × 5, 80% × 3; 2-е базовое — 1–2 подхода 50–70% × 5–8; остальные — 1 лёгкий подход 8–10. В рабочий объём не считаются.</li>' +
+    '</ol></div></details>';
+}
+function coolCard(){
+  return '<details class="g">' +
+    '<summary>Заминка <small>4–5 мин</small></summary>' +
+    '<div class="gbody"><ol class="warmlist">' +
+    '<li><b>2–3 мин</b> спокойной ходьбы или велотренажёра до пульса &lt;110.</li>' +
+    '<li>Растяжка проработанных мышц: по 30 с × 2 на группу.</li>' +
+    '<li>Дыхание 4–6: вдох на 4 счёта, выдох на 6 — 1 минуту.</li>' +
+    '</ol></div></details>';
+}
+
+function exCard(d, e, n){
+  const key = d.id + ':' + e.id;
+  const st = getSt(key);
+  const cnt = e.check || e.sets || 3;
+  let btns = '';
+  for(let i = 0; i < cnt; i++){
+    const on = st.done.indexOf(i) >= 0;
+    btns += '<button class="setbtn' + (on ? ' on' : '') + '" data-act="set" data-key="' + key + '" data-i="' + i + '">' + (i + 1) + '</button>';
+  }
+  const rirChip = e.rir !== '—' ? '<span class="chip">RIR ' + e.rir + '</span>' : '';
+  return '<article class="ex" data-ex="' + key + '">' +
+    '<div class="ex-top"><div class="ex-num">' + n + '</div><div><div class="ex-name">' + e.name + '</div><div class="ex-mus">' + e.mus + '</div></div></div>' +
+    '<div class="chips"><span class="chip main">' + e.pr + '</span>' + rirChip +
+      '<button class="chip rest" data-act="rest" data-sec="' + e.rest + '">⏱ ' + e.rest + ' с</button></div>' +
+    '<p class="cue">' + e.cue + '</p>' +
+    '<div class="log"><div class="sets">' + btns + '</div>' +
+      '<label class="wbox">вес <input class="winput" data-key="' + key + '" inputmode="decimal" autocomplete="off" placeholder="кг" value="' + esc(st.w || '') + '"></label></div>' +
+    '<details class="alt"><summary>Замена</summary><p>' + e.alt + '</p></details>' +
+  '</article>';
+}
+
+function renderDay(id){
+  const d = DAYS[id];
+  let html = '<div class="day-head">' +
+    '<div class="kicker">' + d.when + '</div>' +
+    '<h2>' + d.title + ' · ' + d.focus + '</h2>' +
+    '<div class="sub">' + d.time + ' · разминка + 6 упражнений + заминка</div>' +
+    '<div class="prog"><div class="progbar"><i id="daybar"></i></div><span id="dayprog"></span></div>' +
+  '</div>';
+  html += warmCard();
+  html += d.ex.map((e, i) => exCard(d, e, i + 1)).join('');
+  html += coolCard();
+  html += '<button class="reset" data-act="reset-day">Сбросить отметки дня</button>';
+  const dv = document.getElementById('dayview');
+  dv.innerHTML = html;
+  dv.querySelectorAll('.ex').forEach(card => {
+    const all = card.querySelectorAll('.setbtn');
+    const on = card.querySelectorAll('.setbtn.on');
+    card.classList.toggle('done', all.length > 0 && on.length === all.length);
+  });
+  updateProg();
+}
+
+function updateProg(){
+  const d = DAYS[tab];
+  if(!d) return;
+  let done = 0, total = 0;
+  d.ex.forEach(e => {
+    const cnt = e.check || e.sets || 3;
+    total += cnt;
+    const st = state[d.id + ':' + e.id];
+    if(st && st.done) st.done.forEach(i => { if(i < cnt) done++; });
+  });
+  const bar = document.getElementById('daybar');
+  const pr = document.getElementById('dayprog');
+  if(bar && pr){
+    bar.style.width = total ? Math.round(done / total * 100) + '%' : '0%';
+    pr.textContent = done + ' / ' + total + ' подходов';
+  }
+}
+
+function setTab(t){
+  tab = t;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  const dv = document.getElementById('dayview');
+  const gd = document.getElementById('guide');
+  if(t === 'guide'){ dv.hidden = true; gd.hidden = false; }
+  else { gd.hidden = true; dv.hidden = false; renderDay(t); }
+  window.scrollTo(0, 0);
+}
+
+/* ---------- rest timer ---------- */
+let ac = null, restIv = null, restEnd = 0, restHide = null;
+function ensureAudio(){
+  try {
+    if(!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if(ac.state === 'suspended') ac.resume();
+  } catch(e){}
+}
+function beep(){
+  try {
+    if(!ac) return;
+    const t = ac.currentTime;
+    for(let i = 0; i < 3; i++){
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, t + i * 0.28);
+      g.gain.exponentialRampToValueAtTime(0.28, t + i * 0.28 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.28 + 0.2);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t + i * 0.28); o.stop(t + i * 0.28 + 0.22);
+    }
+  } catch(e){}
+}
+function fmt(s){ const m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+function paintRest(left){
+  const el = document.getElementById('rtime');
+  if(left === undefined) left = Math.max(0, Math.ceil((restEnd - Date.now()) / 1000));
+  el.textContent = fmt(left);
+}
+function restLoop(){
+  const left = Math.max(0, Math.ceil((restEnd - Date.now()) / 1000));
+  paintRest(left);
+  if(left <= 0){
+    clearInterval(restIv); restIv = null;
+    restDone();
+  }
+}
+function startRest(sec){
+  ensureAudio();
+  clearInterval(restIv); clearTimeout(restHide);
+  restEnd = Date.now() + sec * 1000;
+  const bar = document.getElementById('restbar');
+  bar.classList.add('show'); bar.classList.remove('over');
+  document.getElementById('rlabel').textContent = 'Отдых';
+  paintRest(sec);
+  restIv = setInterval(restLoop, 250);
+}
+function restDone(){
+  document.getElementById('rlabel').textContent = 'Отдых окончен — работай';
+  document.getElementById('rtime').textContent = '0:00';
+  document.getElementById('restbar').classList.add('over');
+  beep();
+  try { if(navigator.vibrate) navigator.vibrate([220, 110, 220]); } catch(e){}
+  restHide = setTimeout(hideRest, 8000);
+}
+function hideRest(){
+  clearInterval(restIv); restIv = null; clearTimeout(restHide);
+  document.getElementById('restbar').classList.remove('show');
+}
+function addRest(s){
+  ensureAudio();
+  clearTimeout(restHide);
+  restEnd = Math.max(restEnd, Date.now()) + s * 1000;
+  const bar = document.getElementById('restbar');
+  bar.classList.add('show'); bar.classList.remove('over');
+  document.getElementById('rlabel').textContent = 'Отдых';
+  if(!restIv) restIv = setInterval(restLoop, 250);
+  paintRest();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const navBtn = e.target.closest('nav button[data-tab]');
+  if(navBtn){ setTab(navBtn.dataset.tab); return; }
+  const act = e.target.closest('[data-act]');
+  if(!act) return;
+  const a = act.dataset.act;
+  if(a === 'set'){
+    const key = act.dataset.key, i = +act.dataset.i;
+    const st = getSt(key);
+    const pos = st.done.indexOf(i);
+    if(pos >= 0){ st.done.splice(pos, 1); act.classList.remove('on'); }
+    else { st.done.push(i); act.classList.add('on'); }
+    saveState();
+    const card = act.closest('.ex');
+    if(card){
+      const all = card.querySelectorAll('.setbtn');
+      const on = card.querySelectorAll('.setbtn.on');
+      card.classList.toggle('done', all.length > 0 && on.length === all.length);
+    }
+    updateProg();
+    if(pos < 0){ const ex = findEx(key); if(ex && ex.rest) startRest(ex.rest); }
+  } else if(a === 'rest'){
+    startRest(+act.dataset.sec);
+  } else if(a === 'rest-add'){
+    addRest(15);
+  } else if(a === 'rest-stop'){
+    hideRest();
+  } else if(a === 'reset-day'){
+    if(confirm('Сбросить отметки и веса за этот день?')){
+      DAYS[tab].ex.forEach(ex => { delete state[tab + ':' + ex.id]; });
+      saveState();
+      renderDay(tab);
+    }
+  }
+});
+document.addEventListener('input', e => {
+  if(e.target.classList && e.target.classList.contains('winput')){
+    const key = e.target.dataset.key;
+    getSt(key).w = e.target.value;
+    saveState();
+  }
+});
+
+/* ---------- init ---------- */
+(function init(){
+  const map = {1:'a', 3:'b', 5:'c'};
+  const today = map[new Date().getDay()];
+  const badge = document.getElementById('todaybadge');
+  if(today){ badge.textContent = 'Сегодня: день ' + DAYS[today].tab; }
+  else { badge.textContent = 'Сегодня: отдых'; badge.classList.add('rest'); }
+  setTab(today || 'a');
+})();
+</script>
+</body>
+</html>
